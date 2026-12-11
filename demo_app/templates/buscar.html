@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Buscar estudiante</h2>
+<form method="get" action="{{ url_for('buscar') }}">
+  <label for="codigo">Código</label>
+  <input id="codigo" name="codigo" value="{{ codigo }}" placeholder="EST-1001">
+  <button id="btn-buscar" type="submit">Buscar</button>
+</form>
+
+{% if no_encontrado %}
+  <p class="error" id="no-encontrado">No se encontró el estudiante {{ codigo }}</p>
+{% endif %}
+
+{% if estudiante %}
+<hr>
+<h3 id="ficha-nombre">{{ estudiante.nombre }}</h3>
+<p>{{ estudiante.programa }} · Condición actual: <strong id="condicion-actual">{{ estudiante.condicion }}</strong></p>
+<form method="post" action="{{ url_for('actualizar', codigo=estudiante.codigo) }}">
+  <label for="condicion">Nueva condición</label>
+  <select id="condicion" name="condicion">
+    {% for c in condiciones %}<option value="{{ c }}" {% if c == estudiante.condicion %}selected{% endif %}>{{ c }}</option>{% endfor %}
+  </select>
+  <label for="observacion">Observación</label>
+  <textarea id="observacion" name="observacion" rows="2">{{ estudiante.observacion }}</textarea>
+  <button id="btn-guardar" type="submit">Guardar cambios</button>
+</form>
+{% endif %}
+{% endblock %}

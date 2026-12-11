@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Listado de estudiantes (datos ficticios)</h2>
+<table>
+  <tr><th>Código</th><th>Nombre</th><th>Programa</th><th>Condición</th><th>Observación</th></tr>
+  {% for f in filas %}
+  <tr><td>{{ f.codigo }}</td><td>{{ f.nombre }}</td><td>{{ f.programa }}</td><td>{{ f.condicion }}</td><td>{{ f.observacion }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
