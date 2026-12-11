@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+demo_app/demo.db
+reportes/
+.env
+.venv/
+sample_data/cambios.xlsx
